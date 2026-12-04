@@ -1,16 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, BookOpen, Shield, Upload, FileSpreadsheet, Download, HelpCircle, ChevronDown } from 'lucide-react';
 
 
 export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
   const [isExiting, setIsExiting] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleGetStarted = () => {
     setIsExiting(true);
@@ -106,13 +100,13 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
           
           {/* Logo */}
           <div style={{
-            opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s',
-            marginBottom: '16px', animation: isVisible ? 'landingFloat 6s ease-in-out infinite 1s' : 'none'
+            marginBottom: '16px', animation: 'landingFloat 6s ease-in-out infinite 1s'
           }}>
             <img 
               src="/logo.png" 
               alt="BatchCert - free bulk certificate generator logo" 
+              width="100"
+              height="100"
               style={{
                 width: '100px', height: '100px', objectFit: 'cover', borderRadius: '24px',
                 filter: 'drop-shadow(0 8px 24px rgba(42, 191, 164, 0.3))'
@@ -122,21 +116,17 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* App name / H1 */}
           <h1 style={{
-            opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
             fontSize: 'clamp(2.5rem, 6vw, 4rem)', fontWeight: 800, letterSpacing: '-2px',
             background: 'linear-gradient(135deg, #2ABFA4 0%, #7DD9BC 40%, #F5C563 100%)',
             backgroundSize: '200% auto', WebkitBackgroundClip: 'text', backgroundClip: 'text',
             color: 'transparent', marginBottom: '6px', lineHeight: 1.1, textAlign: 'center',
-            animation: isVisible ? 'landingGradient 6s ease infinite' : 'none'
+            animation: 'landingGradient 6s ease infinite'
           }}>
             Free Bulk Certificate Generator
           </h1>
 
           {/* Brand name */}
           <p style={{
-            opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-            transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s',
             fontSize: '1rem', color: '#64748b', fontWeight: 600, letterSpacing: '4px',
             textTransform: 'uppercase', marginBottom: '8px'
           }}>
@@ -145,7 +135,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* Navigation Bar for Crawlers and Accessibility */}
           <nav aria-label="Page Navigation" style={{
-            opacity: isVisible ? 1 : 0, transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s',
             display: 'flex', gap: '20px', justifyContent: 'center', marginBottom: '24px', flexWrap: 'wrap'
           }}>
             <a href="#how-it-works" style={{ color: '#2ABFA4', fontSize: '0.9rem', textDecoration: 'none', fontWeight: 500 }}>How It Works</a>
@@ -155,8 +144,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* Zero-friction badges */}
           <div style={{
-            opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-            transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s',
             display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '48px',
             fontSize: '0.9rem', color: '#2ABFA4', fontWeight: 600, flexWrap: 'wrap'
           }}>
@@ -167,8 +154,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* Headline */}
           <h2 style={{
-            opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-            transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s',
             fontSize: 'clamp(1.5rem, 4vw, 2.6rem)', fontWeight: 700, textAlign: 'center',
             lineHeight: 1.3, marginBottom: '20px', color: '#e2e8f0'
           }}>
@@ -178,8 +163,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* Description */}
           <p style={{
-            opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-            transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s',
             fontSize: '1.1rem', color: '#94a3b8', textAlign: 'center', lineHeight: 1.7,
             maxWidth: '580px', marginBottom: '40px'
           }}>
@@ -192,8 +175,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
               Built For Seamless Bulk Certificate Generation
             </h2>
             <div style={{
-              opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s',
               display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center'
             }}>
               {[
@@ -220,8 +201,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
               How It Works in 3 Easy Steps
             </h2>
             <div style={{
-              opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.65s',
               display: 'flex', gap: '32px', flexWrap: 'wrap',
               justifyContent: 'center'
             }}>
@@ -251,8 +230,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* CTA Buttons */}
           <div style={{
-            opacity: isVisible ? 1 : 0, transform: isVisible ? 'scale(1)' : 'scale(0.95)',
-            transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.75s',
             display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center',
             marginBottom: '60px'
           }}>
@@ -304,7 +281,7 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* SEO FAQ Section */}
           <section id="faq" style={{
-            width: '100%', opacity: isVisible ? 1 : 0, transition: 'opacity 0.6s ease 0.85s',
+            width: '100%',
             background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)',
             borderRadius: '16px', padding: '28px 24px', marginBottom: '40px'
           }}>
@@ -347,7 +324,6 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* Security note */}
           <div style={{
-            opacity: isVisible ? 1 : 0, transition: 'opacity 0.6s ease 1s',
             display: 'flex', alignItems: 'center', gap: '6px',
             fontSize: '0.8rem', color: '#475569'
           }}>
@@ -357,13 +333,16 @@ export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
 
           {/* Footer with Internal Navigation Links */}
           <footer style={{
-            opacity: isVisible ? 1 : 0, transition: 'opacity 0.6s ease 1.1s',
             marginTop: '24px', fontSize: '0.8rem', color: '#64748b', textAlign: 'center'
           }}>
-            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '8px' }}>
+            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '8px', flexWrap: 'wrap' }}>
               <a href="https://batchcert.tech/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>Home</a>
               <span>•</span>
-              <a href="#how-it-works" style={{ color: '#2ABFA4', textDecoration: 'none' }}>How It Works</a>
+              <a href="/excel-to-certificate/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>Excel to Certificate</a>
+              <span>•</span>
+              <a href="/csv-certificate-generator/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>CSV Certificate Generator</a>
+              <span>•</span>
+              <a href="/event-certificate-generator/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>Event Certificates</a>
               <span>•</span>
               <a href="#faq" style={{ color: '#2ABFA4', textDecoration: 'none' }}>FAQ</a>
             </div>
