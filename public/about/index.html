@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About BatchCert — Free Client-Side Bulk Certificate Generator</title>
+    <meta name="description" content="Learn about BatchCert, how our browser-based bulk certificate generator works, and why we process Excel and CSV spreadsheets 100% locally." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://batchcert.tech/about/" />
+    <meta name="theme-color" content="#2ABFA4" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <style>
+      body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #0b1220; color: #e2e8f0; line-height: 1.7; }
+      main { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+      h1 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); line-height: 1.15; color: #5eead4; margin: 14px 0; }
+      h2 { color: #f8fafc; margin-top: 28px; font-size: 1.25rem; }
+      p, li { color: #cbd5e1; }
+      a { color: #5eead4; }
+      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; font-size: 0.86rem; color: #94a3b8; }
+      footer a { margin-right: 12px; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Breadcrumb"><a href="/" style="text-decoration:none;font-weight:700;">&larr; BatchCert Home</a></nav>
+      <h1>About BatchCert</h1>
+      <p>BatchCert was built to solve a common frustration for teachers, training coordinators, hackathon organizers, and HR teams: generating dozens or hundreds of certificates shouldn't require clunky desktop mail merges, paid subscriptions, forced signups, or uploading private student and employee lists to unknown servers.</p>
+
+      <h2>How BatchCert Works Under the Hood</h2>
+      <p>Unlike cloud certificate platforms that send your spreadsheets and designs to a backend server, BatchCert runs completely inside your web browser:</p>
+      <ul>
+        <li><strong>Spreadsheet parsing:</strong> SheetJS and PapaParse read <code>.xlsx</code>, <code>.xls</code>, and <code>.csv</code> files locally in browser memory.</li>
+        <li><strong>Template rendering:</strong> PDF.js renders uploaded PDF certificate backgrounds locally using a self-hosted Web Worker, while PNG/JPG/WebP templates load via browser <code>FileReader</code>.</li>
+        <li><strong>Typography &amp; export:</strong> HTML5 Canvas draws each personalized copy and bundles output using JSZip (for named PNG archives) or jsPDF (for multi-page print PDFs).</li>
+      </ul>
+
+      <h2>Free &amp; Accessible to Everyone</h2>
+      <p>BatchCert is free to use with no account required and zero watermarks on generated certificates. Have feedback or a feature request? Visit our <a href="/contact/">Contact page</a>.</p>
+
+      <footer>
+        <p>
+          <a href="/">Home</a>
+          <a href="/how-to-use/">How to Use</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/contact/">Contact</a>
+        </p>
+        <p>&copy; 2026 BatchCert</p>
+      </footer>
+    </main>
+  </body>
+</html>

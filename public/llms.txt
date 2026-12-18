@@ -1,0 +1,32 @@
+# BatchCert
+
+> Free, 100% browser-based bulk certificate generator from Excel (.xlsx, .xls) and CSV spreadsheets—no signup, no server uploads, and no watermarks.
+
+## Core Facts
+- **Website:** https://batchcert.tech/
+- **Direct App Launch:** https://batchcert.tech/?start=1
+- **Category:** Design & Productivity Web Application (Mail-Merge Certificate Generator)
+- **Pricing:** Free ($0), unlimited certificates, zero watermarks, no account required.
+- **Privacy Model:** 100% client-side execution using HTML5 Canvas, SheetJS (`xlsx`), PapaParse, PDF.js, JSZip, and jsPDF. Uploaded spreadsheets and certificate templates never leave the user's browser.
+- **Supported Data Inputs:** Excel (`.xlsx`, `.xls`), CSV (`.csv`), plus built-in 100-row sample dataset.
+- **Supported Template Inputs:** PNG, JPG, WebP, single-page PDF (rendered at 2.5x scale locally), plus 2 built-in templates (Classic Ivory & Gold, Modern Blue Tech).
+- **Supported Exports:**
+  - Named PNG images bundled in a `.zip` archive (filename column configurable).
+  - Combined multi-page print-normalized PDF (`A4` proportions at 72pt or exact template pixels).
+
+## Key Capabilities
+- Drag-and-drop field placement on live preview with 50% horizontal center snapping and keyboard Arrow nudging.
+- Per-field styling: Google Fonts (Cinzel, Playfair Display, Cormorant Garamond, Great Vibes, Alex Brush, Parisienne, Dancing Script, Montserrat, Inter), color picker, alignment, bold/italic/uppercase, drop shadow, and auto-fit max width (%) to prevent long-name clipping.
+- Custom static text fields alongside spreadsheet columns.
+- Single-certificate test PNG download before bulk export.
+
+## Canonical Pages
+- [Home & Generator](https://batchcert.tech/): Main application and overview.
+- [Excel to Certificate Guide](https://batchcert.tech/excel-to-certificate/): Converting `.xlsx` workbooks into certificates.
+- [CSV Certificate Generator Guide](https://batchcert.tech/csv-certificate-generator/): Turning Google Sheets, Forms, and Airtable CSVs into certificates.
+- [Event Certificate Generator](https://batchcert.tech/event-certificate-generator/): Bulk certificates for hackathons, conferences, workshops, and courses.
+- [How to Use](https://batchcert.tech/how-to-use/): Step-by-step workflow and pro tips.
+- [About](https://batchcert.tech/about/): Technical architecture and mission.
+- [Privacy Policy](https://batchcert.tech/privacy/): Client-side data guarantee and advertising cookie disclosure.
+- [Terms of Service](https://batchcert.tech/terms/): Terms of use.
+- [Contact](https://batchcert.tech/contact/): Support and feedback channels.

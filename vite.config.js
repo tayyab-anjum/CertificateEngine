@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -15,8 +15,11 @@ export default defineConfig({
             if (id.includes('react') || id.includes('react-dom')) {
               return 'vendor-react';
             }
-            if (id.includes('jspdf') || id.includes('pdfjs-dist') || id.includes('html2canvas')) {
-              return 'vendor-pdf';
+            if (id.includes('pdfjs-dist')) {
+              return 'vendor-pdfjs';
+            }
+            if (id.includes('jspdf')) {
+              return 'vendor-jspdf';
             }
             if (id.includes('xlsx') || id.includes('papaparse')) {
               return 'vendor-data';
@@ -32,5 +35,4 @@ export default defineConfig({
       }
     }
   }
-})
-
+});

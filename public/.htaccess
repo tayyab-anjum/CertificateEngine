@@ -24,13 +24,13 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(ico|jpe?g|png|gif|svg|webp|js|css|woff2?|ttf)$">
+  <FilesMatch "\.(ico|jpe?g|png|gif|svg|webp|js|css|woff2?|ttf|mjs)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
-  Header set X-XSS-Protection "1; mode=block"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
 <IfModule mod_deflate.c>

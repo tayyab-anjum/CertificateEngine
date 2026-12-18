@@ -1,6 +1,24 @@
-# Allow all search engine crawlers to index the website
+# Allow search engines and AI retrieval bots to index BatchCert
 User-agent: *
 Allow: /
 
-# Direct crawlers to the XML Sitemap
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://batchcert.tech/sitemap.xml
+# LLM-friendly spec: https://batchcert.tech/llms.txt

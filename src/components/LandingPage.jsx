@@ -1,358 +1,295 @@
-import React, { useState } from 'react';
-import { ArrowRight, BookOpen, Shield, Upload, FileSpreadsheet, Download, HelpCircle, ChevronDown } from 'lucide-react';
+import React from 'react';
+import {
+  ArrowRight, BookOpen, Shield, Upload, FileSpreadsheet,
+  Download, HelpCircle, Sparkles, CheckCircle2, Award
+} from 'lucide-react';
 
+const FAQS = [
+  {
+    q: 'How do I generate bulk certificates from an Excel file?',
+    a: 'Upload your Excel (.xlsx or .xls) or CSV file in Step 1, select the columns you want printed (Name, Course, Date, Certificate ID), upload a PNG/JPG/PDF template or choose a built-in layout, drag fields into position, and click Start Bulk Generation.'
+  },
+  {
+    q: 'Is BatchCert free to use with no watermarks?',
+    a: 'Yes. BatchCert is 100% free with no account, no subscription, and no watermarks on exported PNGs or PDFs.'
+  },
+  {
+    q: 'Is my spreadsheet data private and secure?',
+    a: 'Yes. All spreadsheet parsing, font layout, and certificate rendering happen locally inside your browser using HTML5 Canvas, SheetJS, PDF.js, JSZip, and jsPDF. Your files never leave your device.'
+  },
+  {
+    q: 'What file formats are supported for export?',
+    a: 'You can download individual high-resolution PNG images named per recipient inside a ZIP archive, or export one combined multi-page print-ready PDF document.'
+  },
+  {
+    q: 'Do I need to sign up or install software?',
+    a: 'No signup or installation is required. BatchCert works directly in Chrome, Edge, Firefox, and Safari on desktop or mobile.'
+  },
+  {
+    q: 'What certificate templates can I use?',
+    a: 'Upload any custom PNG, JPG, WebP, or PDF template exported from Canva, Figma, PowerPoint, or Photoshop—or start immediately with our built-in Classic Ivory & Gold or Modern Blue Tech templates.'
+  }
+];
 
-export const LandingPage = ({ onGetStarted, onNavigateHowToUse }) => {
-  const [isExiting, setIsExiting] = useState(false);
-  const [openFaqIndex, setOpenFaqIndex] = useState(null);
-
-  const handleGetStarted = () => {
-    setIsExiting(true);
-    setTimeout(() => {
-      onGetStarted();
-    }, 850);
-  };
-
-  const faqs = [
-    {
-      q: "How do I generate bulk certificates from an Excel file?",
-      a: "Upload your Excel (.xlsx) or CSV file in Step 1. Select which columns (Name, City, Date, Ref No, etc.) you want on your certificate. Then upload your design template, position the fields, and click Generate to download all certificates in bulk."
-    },
-    {
-      q: "Is BatchCert free to use?",
-      a: "Yes! BatchCert is a 100% free bulk certificate generator with no hidden fees, subscriptions, or watermarks. You can generate unlimited certificates."
-    },
-    {
-      q: "Is my data private and secure?",
-      a: "Absolutely. All processing occurs locally inside your web browser using HTML5 Canvas technology. Your spreadsheet data and certificate templates are never uploaded to any external server."
-    },
-    {
-      q: "What file formats are supported for export?",
-      a: "You can batch export your certificates as individual high-resolution PNG images inside a ZIP archive or as a single multi-page PDF document ready for bulk printing."
-    },
-    {
-      q: "Do I need to sign up or install anything?",
-      a: "No account or software installation required. BatchCert runs entirely in any modern web browser — just open the site and start generating."
-    },
-    {
-      q: "What certificate templates are supported?",
-      a: "You can upload any PNG, JPG, or PDF file as your certificate template. BatchCert also includes built-in default templates so you can get started immediately without any design files."
-    }
-  ];
-
+export const LandingPage = ({ onGetStarted, onTrySample, onNavigateHowToUse, hasActiveData }) => {
   return (
-    <>
-      <style>{`
-        @keyframes landingFloat {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-12px); }
-        }
-        @keyframes landingPulse {
-          0%, 100% { opacity: 0.4; transform: scale(1); }
-          50% { opacity: 0.7; transform: scale(1.05); }
-        }
-        @keyframes landingGradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .landing-curtain {
-          position: fixed;
-          inset: 0;
-          z-index: 9999;
-          background: #0A1128;
-          overflow-y: auto;
-          overflow-x: hidden;
-          transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
-        }
-        .landing-curtain.exit {
-          transform: translateY(-100%);
-          opacity: 0;
-        }
-      `}</style>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      {/* Top Navigation */}
+      <header style={{
+        maxWidth: '1120px', width: '100%', margin: '0 auto', padding: '18px 20px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px'
+      }}>
+        <a href="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', color: '#f8fafc' }}>
+          <img src="/logo.png" alt="BatchCert logo" width="42" height="42" style={{ borderRadius: '10px', objectFit: 'cover' }} />
+          <span style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em' }}>BatchCert</span>
+        </a>
 
-      <div className={`landing-curtain ${isExiting ? 'exit' : ''}`}>
-        {/* Background blobs */}
-        <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
-          <div style={{
-            position: 'absolute', top: '-20%', left: '-10%', width: '600px', height: '600px',
-            borderRadius: '50%', background: 'radial-gradient(circle, rgba(42,191,164,0.12) 0%, transparent 70%)',
-            animation: 'landingPulse 8s ease-in-out infinite'
-          }} />
-          <div style={{
-            position: 'absolute', bottom: '-15%', right: '-10%', width: '500px', height: '500px',
-            borderRadius: '50%', background: 'radial-gradient(circle, rgba(245,197,99,0.1) 0%, transparent 70%)',
-            animation: 'landingPulse 10s ease-in-out infinite 2s'
-          }} />
-          <div style={{
-            position: 'absolute', top: '50%', left: '50%', width: '800px', height: '800px',
-            borderRadius: '50%', background: 'radial-gradient(circle, rgba(42,191,164,0.05) 0%, transparent 60%)',
-            transform: 'translate(-50%, -50%)'
-          }} />
-        </div>
+        <nav aria-label="Main Navigation" style={{ display: 'flex', gap: '20px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <a href="#how-it-works" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.92rem', fontWeight: 500 }}>How It Works</a>
+          <a href="#compare" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.92rem', fontWeight: 500 }}>Compare</a>
+          <a href="#faq" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.92rem', fontWeight: 500 }}>FAQ</a>
+          <a href="/how-to-use/" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.92rem', fontWeight: 500 }}>Guide</a>
+          <button type="button" className="glass-btn btn-primary" onClick={onGetStarted} style={{ borderRadius: '999px', padding: '9px 20px' }}>
+            {hasActiveData ? 'Resume Workspace' : 'Open Generator'} <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </nav>
+      </header>
 
-        {/* Main content */}
-        <div style={{
-          position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center', minHeight: '100vh',
-          padding: '60px 20px 40px', maxWidth: '850px', margin: '0 auto'
-        }}>
-          
-          {/* Logo */}
+      <main style={{ maxWidth: '1040px', width: '100%', margin: '0 auto', padding: '24px 20px 60px', flex: 1 }}>
+        {/* Hero */}
+        <section style={{ textAlign: 'center', padding: '24px 0 44px' }}>
           <div style={{
-            marginBottom: '16px', animation: 'landingFloat 6s ease-in-out infinite 1s'
+            display: 'inline-flex', alignItems: 'center', gap: '8px',
+            padding: '6px 14px', borderRadius: '999px', marginBottom: '20px',
+            background: 'rgba(42, 191, 164, 0.12)', border: '1px solid rgba(42, 191, 164, 0.3)',
+            color: '#5eead4', fontSize: '0.85rem', fontWeight: 600
           }}>
-            <img 
-              src="/logo.png" 
-              alt="BatchCert - free bulk certificate generator logo" 
-              width="100"
-              height="100"
-              style={{
-                width: '100px', height: '100px', objectFit: 'cover', borderRadius: '24px',
-                filter: 'drop-shadow(0 8px 24px rgba(42, 191, 164, 0.3))'
-              }} 
-            />
+            <Shield size={15} aria-hidden="true" /> 100% Client-Side • No Signup • No Watermark
           </div>
 
-          {/* App name / H1 */}
           <h1 style={{
-            fontSize: 'clamp(2.5rem, 6vw, 4rem)', fontWeight: 800, letterSpacing: '-2px',
-            background: 'linear-gradient(135deg, #2ABFA4 0%, #7DD9BC 40%, #F5C563 100%)',
-            backgroundSize: '200% auto', WebkitBackgroundClip: 'text', backgroundClip: 'text',
-            color: 'transparent', marginBottom: '6px', lineHeight: 1.1, textAlign: 'center',
-            animation: 'landingGradient 6s ease infinite'
+            fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', fontWeight: 800, letterSpacing: '-0.03em',
+            lineHeight: 1.12, marginBottom: '18px',
+            background: 'linear-gradient(135deg, #f8fafc 0%, #5eead4 55%, #F5C563 100%)',
+            WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'
           }}>
-            Free Bulk Certificate Generator
+            Free Bulk Certificate Generator from Excel &amp; CSV
           </h1>
 
-          {/* Brand name */}
-          <p style={{
-            fontSize: '1rem', color: '#64748b', fontWeight: 600, letterSpacing: '4px',
-            textTransform: 'uppercase', marginBottom: '8px'
-          }}>
-            BatchCert
+          <p style={{ fontSize: '1.12rem', color: '#cbd5e1', maxWidth: '680px', margin: '0 auto 28px', lineHeight: 1.68 }}>
+            BatchCert turns any <strong>.xlsx</strong> or <strong>.csv</strong> spreadsheet into hundreds of personalized PDF or PNG certificates in seconds—entirely inside your browser with zero uploads and zero watermarks.
           </p>
 
-          {/* Navigation Bar for Crawlers and Accessibility */}
-          <nav aria-label="Page Navigation" style={{
-            display: 'flex', gap: '20px', justifyContent: 'center', marginBottom: '24px', flexWrap: 'wrap'
-          }}>
-            <a href="#how-it-works" style={{ color: '#2ABFA4', fontSize: '0.9rem', textDecoration: 'none', fontWeight: 500 }}>How It Works</a>
-            <a href="#features" style={{ color: '#2ABFA4', fontSize: '0.9rem', textDecoration: 'none', fontWeight: 500 }}>Features</a>
-            <a href="#faq" style={{ color: '#2ABFA4', fontSize: '0.9rem', textDecoration: 'none', fontWeight: 500 }}>FAQ</a>
-          </nav>
-
-          {/* Zero-friction badges */}
-          <div style={{
-            display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '48px',
-            fontSize: '0.9rem', color: '#2ABFA4', fontWeight: 600, flexWrap: 'wrap'
-          }}>
-            <span>✓ No signup required</span>
-            <span>✓ 100% free</span>
-            <span>✓ No watermark</span>
-          </div>
-
-          {/* Headline */}
-          <h2 style={{
-            fontSize: 'clamp(1.5rem, 4vw, 2.6rem)', fontWeight: 700, textAlign: 'center',
-            lineHeight: 1.3, marginBottom: '20px', color: '#e2e8f0'
-          }}>
-            Tired of creating certificates{' '}
-            <span style={{ color: '#F5C563' }}>one by one?</span>
-          </h2>
-
-          {/* Description */}
-          <p style={{
-            fontSize: '1.1rem', color: '#94a3b8', textAlign: 'center', lineHeight: 1.7,
-            maxWidth: '580px', marginBottom: '40px'
-          }}>
-            Perfect for teachers, course creators, HR teams, and event organizers. Import your Excel data, upload your certificate template, and use our bulk certificate generator to create hundreds of personalized certificates in seconds.
-          </p>
-
-          {/* Feature pills */}
-          <section id="features" aria-label="Features Overview" style={{ width: '100%', marginBottom: '48px' }}>
-            <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#94a3b8', textAlign: 'center', marginBottom: '16px' }}>
-              Built For Seamless Bulk Certificate Generation
-            </h2>
-            <div style={{
-              display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center'
-            }}>
-              {[
-                { icon: FileSpreadsheet, label: 'Import Excel/CSV', color: '#2ABFA4' },
-                { icon: Upload, label: 'Upload Template', color: '#F5C563' },
-                { icon: Download, label: 'Batch Export', color: '#2ABFA4' },
-              ].map((item, i) => (
-                <div key={i} style={{
-                  display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 16px',
-                  borderRadius: '24px', background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.08)', fontSize: '0.9rem',
-                  fontWeight: 500, color: '#cbd5e1'
-                }}>
-                  <item.icon size={16} color={item.color} />
-                  {item.label}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* How it works mini */}
-          <section id="how-it-works" aria-label="How It Works" style={{ width: '100%', marginBottom: '52px' }}>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#e2e8f0', textAlign: 'center', marginBottom: '20px' }}>
-              How It Works in 3 Easy Steps
-            </h2>
-            <div style={{
-              display: 'flex', gap: '32px', flexWrap: 'wrap',
-              justifyContent: 'center'
-            }}>
-              {[
-                { step: '1', title: 'Import Data', desc: 'Excel or CSV file' },
-                { step: '2', title: 'Upload Template', desc: 'Your certificate design' },
-                { step: '3', title: 'Generate', desc: 'Download all copies at once' },
-              ].map((s, i) => (
-                <div key={i} style={{
-                  display: 'flex', alignItems: 'center', gap: '12px'
-                }}>
-                  <div style={{
-                    width: '36px', height: '36px', borderRadius: '10px',
-                    background: 'linear-gradient(135deg, #1A9E87, #2ABFA4)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '0.85rem', fontWeight: 700, color: '#fff', flexShrink: 0
-                  }}>{s.step}</div>
-                  <div>
-                    <div style={{ fontWeight: 600, color: '#e2e8f0', fontSize: '0.95rem' }}>{s.title}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{s.desc}</div>
-                  </div>
-                  {i < 2 && <div style={{ color: '#334155', fontSize: '1.2rem', marginLeft: '8px' }}>→</div>}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* CTA Buttons */}
-          <div style={{
-            display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center',
-            marginBottom: '60px'
-          }}>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '36px' }}>
             <button
-              onClick={handleGetStarted}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 36px',
-                fontSize: '1.1rem', fontWeight: 600, borderRadius: '50px', cursor: 'pointer',
-                border: 'none', color: '#fff', fontFamily: 'inherit',
-                background: 'linear-gradient(135deg, #1A9E87 0%, #2ABFA4 100%)',
-                boxShadow: '0 6px 20px rgba(42, 191, 164, 0.4)',
-                transition: 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-3px) scale(1.02)';
-                e.currentTarget.style.boxShadow = '0 10px 30px rgba(42, 191, 164, 0.5)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.boxShadow = '0 6px 20px rgba(42, 191, 164, 0.4)';
-              }}
+              type="button"
+              className="glass-btn btn-primary"
+              onClick={onGetStarted}
+              style={{ padding: '14px 30px', fontSize: '1.05rem', borderRadius: '999px' }}
             >
-              Get Started <ArrowRight size={20} />
+              {hasActiveData ? 'Resume Your Batch' : 'Start Generating Free'} <ArrowRight size={18} aria-hidden="true" />
             </button>
-
             <button
+              type="button"
+              className="glass-btn"
+              onClick={onTrySample}
+              style={{ padding: '14px 24px', fontSize: '1rem', borderRadius: '999px', color: '#F5C563', borderColor: 'rgba(245, 197, 99, 0.4)' }}
+            >
+              <Sparkles size={17} aria-hidden="true" /> Try Demo (100 Rows)
+            </button>
+            <button
+              type="button"
+              className="glass-btn"
               onClick={onNavigateHowToUse}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 32px',
-                fontSize: '1.1rem', fontWeight: 600, borderRadius: '50px', cursor: 'pointer',
-                border: '2px solid rgba(245, 197, 99, 0.5)', color: '#F5C563',
-                background: 'transparent', fontFamily: 'inherit',
-                transition: 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.background = 'rgba(245, 197, 99, 0.08)';
-                e.currentTarget.style.boxShadow = '0 6px 20px rgba(245, 197, 99, 0.15)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.background = 'transparent';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
+              style={{ padding: '14px 22px', fontSize: '1rem', borderRadius: '999px' }}
             >
-              <BookOpen size={18} /> How to Use
+              <BookOpen size={17} aria-hidden="true" /> How to Use
             </button>
           </div>
 
-          {/* SEO FAQ Section */}
-          <section id="faq" style={{
-            width: '100%',
-            background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)',
-            borderRadius: '16px', padding: '28px 24px', marginBottom: '40px'
-          }}>
-            <h2 style={{ fontSize: '1.3rem', fontWeight: 700, textAlign: 'center', marginBottom: '20px', color: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-              <HelpCircle size={20} color="#2ABFA4" /> Frequently Asked Questions
-            </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {faqs.map((faq, i) => (
-                <div 
-                  key={i} 
-                  style={{
-                    borderRadius: '10px', background: 'rgba(15, 23, 42, 0.6)',
-                    border: '1px solid rgba(255, 255, 255, 0.06)', overflow: 'hidden'
-                  }}
-                >
-                  <button
-                    onClick={() => setOpenFaqIndex(openFaqIndex === i ? null : i)}
-                    style={{
-                      width: '100%', padding: '14px 18px', display: 'flex', justifyContent: 'space-between',
-                      alignItems: 'center', background: 'none', border: 'none', color: '#e2e8f0',
-                      fontSize: '0.95rem', fontWeight: 600, cursor: 'pointer', textAlign: 'left'
-                    }}
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown size={16} style={{ transform: openFaqIndex === i ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s', flexShrink: 0 }} />
-                  </button>
-                  {openFaqIndex === i ? (
-                    <div style={{ padding: '0 18px 14px', fontSize: '0.88rem', color: '#94a3b8', lineHeight: 1.6 }}>
-                      {faq.a}
-                    </div>
-                  ) : (
-                    <div style={{ padding: 0, fontSize: '0.88rem', color: '#94a3b8', lineHeight: 1.6, overflow: 'hidden', height: 0, visibility: 'hidden' }} aria-hidden="true">
-                      {faq.a}
-                    </div>
-                  )}
+          {/* Visual Workflow Preview Card */}
+          <div className="glass-panel" style={{ padding: '24px', textAlign: 'left', maxWidth: '880px', margin: '0 auto' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', alignItems: 'center' }}>
+              <div style={{ background: 'rgba(11, 18, 32, 0.75)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '16px' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#5eead4', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Spreadsheet Input (.xlsx / .csv)
                 </div>
-              ))}
-            </div>
-          </section>
+                <div style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: '#cbd5e1', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div style={{ color: '#94a3b8', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '4px' }}>Name | Course | Date</div>
+                  <div>Sophia Garcia | AI Bootcamp | Dec 2026</div>
+                  <div>Liam Johnson | AI Bootcamp | Dec 2026</div>
+                  <div>Amina Khan | AI Bootcamp | Dec 2026</div>
+                </div>
+              </div>
 
-          {/* Security note */}
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: '6px',
-            fontSize: '0.8rem', color: '#475569'
-          }}>
-            <Shield size={14} />
-            All processing happens in your browser — your data never leaves your device
+              <div style={{
+                background: 'linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%)',
+                border: '4px solid #b45309', borderRadius: '12px', padding: '20px', textAlign: 'center', color: '#0f172a'
+              }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 700, color: '#92400e', letterSpacing: '0.1em', marginBottom: '6px' }}>
+                  <Award size={14} aria-hidden="true" /> CERTIFICATE OF ACHIEVEMENT
+                </div>
+                <div style={{ fontSize: '1.35rem', fontWeight: 700, fontFamily: 'Georgia, serif', color: '#0f172a', marginBottom: '4px' }}>
+                  Sophia Garcia
+                </div>
+                <div style={{ fontSize: '0.82rem', color: '#334155' }}>AI Bootcamp • December 2026</div>
+              </div>
+            </div>
           </div>
+        </section>
 
-          {/* Footer with Internal Navigation Links */}
-          <footer style={{
-            marginTop: '24px', fontSize: '0.8rem', color: '#64748b', textAlign: 'center'
-          }}>
-            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginBottom: '8px', flexWrap: 'wrap' }}>
-              <a href="https://batchcert.tech/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>Home</a>
-              <span>•</span>
-              <a href="/excel-to-certificate/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>Excel to Certificate</a>
-              <span>•</span>
-              <a href="/csv-certificate-generator/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>CSV Certificate Generator</a>
-              <span>•</span>
-              <a href="/event-certificate-generator/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>Event Certificates</a>
-              <span>•</span>
-              <a href="#faq" style={{ color: '#2ABFA4', textDecoration: 'none' }}>FAQ</a>
-            </div>
-            <p style={{ margin: 0, color: '#475569' }}>
-              © 2026 <a href="https://batchcert.tech/" style={{ color: '#2ABFA4', textDecoration: 'none' }}>BatchCert</a> - The Free Bulk Certificate Generator.<br />All rights reserved.
-            </p>
-          </footer>
+        {/* Direct Definition & Core Features */}
+        <section id="features" style={{ marginBottom: '52px' }}>
+          <h2 style={{ fontSize: '1.65rem', fontWeight: 700, textAlign: 'center', marginBottom: '12px' }}>
+            What Is BatchCert?
+          </h2>
+          <p style={{ color: '#cbd5e1', textAlign: 'center', maxWidth: '760px', margin: '0 auto 28px', fontSize: '0.98rem' }}>
+            BatchCert is a browser-based mail-merge certificate generator built for educators, HR departments, bootcamps, and event organizers. It connects Excel or CSV columns directly to custom typography on your certificate design without sending sensitive recipient lists to any external server.
+          </p>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+            {[
+              { icon: FileSpreadsheet, title: 'Excel & CSV Column Mapping', desc: 'Reads .xlsx, .xls, and .csv locally. Toggle columns, preview rows, and keep layouts across re-uploads.' },
+              { icon: Upload, title: 'PDF, PNG & Built-In Templates', desc: 'Upload Canva/Figma/PowerPoint exports (including PDFs via local PDF.js) or use built-in layouts.' },
+              { icon: Download, title: 'PNG ZIP & Multi-Page PDF', desc: 'Export high-resolution individual PNGs named after recipients or one print-normalized PDF.' },
+              { icon: Shield, title: 'Zero Server Uploads', desc: '100% HTML5 Canvas processing keeps student, employee, and attendee data strictly on your device.' }
+            ].map((item, i) => (
+              <article key={i} className="glass-panel" style={{ padding: '20px' }}>
+                <item.icon size={24} color="#2ABFA4" style={{ marginBottom: '10px' }} aria-hidden="true" />
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 600, marginBottom: '6px', color: '#f8fafc' }}>{item.title}</h3>
+                <p style={{ fontSize: '0.88rem', color: '#cbd5e1' }}>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section id="how-it-works" style={{ marginBottom: '52px' }}>
+          <h2 style={{ fontSize: '1.65rem', fontWeight: 700, textAlign: 'center', marginBottom: '24px' }}>
+            How to Generate Certificates in Bulk in 4 Steps
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '14px' }}>
+            {[
+              { step: '1', title: 'Import Excel or CSV', desc: 'Upload your recipient list and choose which columns appear on each certificate.' },
+              { step: '2', title: 'Load Your Template', desc: 'Drop in a PNG, JPG, or PDF certificate background or choose a built-in preset.' },
+              { step: '3', title: 'Drag & Style Text', desc: 'Drag fields on the live canvas, snap to center, pick Google Fonts, and auto-fit long names.' },
+              { step: '4', title: 'Batch Export', desc: 'Download all copies at once as a PNG ZIP archive or combined print-ready PDF.' }
+            ].map((s) => (
+              <div key={s.step} className="glass-panel" style={{ padding: '20px' }}>
+                <div style={{
+                  width: '34px', height: '34px', borderRadius: '9px', marginBottom: '12px',
+                  background: 'linear-gradient(135deg, #1A9E87, #2ABFA4)', color: '#041311',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800
+                }}>{s.step}</div>
+                <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '6px', color: '#f8fafc' }}>{s.title}</h3>
+                <p style={{ fontSize: '0.86rem', color: '#cbd5e1' }}>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Comparison Table (GEO / AI Overview Friendly) */}
+        <section id="compare" style={{ marginBottom: '52px' }}>
+          <h2 style={{ fontSize: '1.65rem', fontWeight: 700, textAlign: 'center', marginBottom: '18px' }}>
+            BatchCert vs. Manual Mail Merge &amp; Paid Tools
+          </h2>
+          <div className="glass-panel" style={{ padding: '8px', overflowX: 'auto' }}>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>BatchCert</th>
+                  <th>Word / PowerPoint Mail Merge</th>
+                  <th>Paid Certificate SaaS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cost &amp; Watermark</td>
+                  <td style={{ color: '#5eead4', fontWeight: 600 }}><CheckCircle2 size={14} style={{ verticalAlign: 'middle' }} aria-hidden="true" /> Free, zero watermark</td>
+                  <td>Requires Office license</td>
+                  <td>Free tier limited or watermarked</td>
+                </tr>
+                <tr>
+                  <td>Data Privacy</td>
+                  <td style={{ color: '#5eead4', fontWeight: 600 }}>100% browser-side (no uploads)</td>
+                  <td>Local desktop</td>
+                  <td>Uploads spreadsheets to cloud</td>
+                </tr>
+                <tr>
+                  <td>Account Required</td>
+                  <td style={{ color: '#5eead4', fontWeight: 600 }}>None — instant access</td>
+                  <td>Microsoft account</td>
+                  <td>Signup &amp; email verification</td>
+                </tr>
+                <tr>
+                  <td>Export Formats</td>
+                  <td>Named PNG ZIP + Multi-Page PDF</td>
+                  <td>DOCX / manual PDF split</td>
+                  <td>PDF / email links (often capped)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Use-Case Workflows */}
+        <section style={{ marginBottom: '52px' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, textAlign: 'center', marginBottom: '18px' }}>
+            Dedicated Guides by Workflow
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+            <a href="/excel-to-certificate/" className="glass-panel" style={{ padding: '18px', textDecoration: 'none', color: 'inherit' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#5eead4', marginBottom: '6px' }}>Excel to Certificate (.xlsx) →</h3>
+              <p style={{ fontSize: '0.86rem', color: '#cbd5e1' }}>Convert native Excel workbooks into certificates without broken date serials.</p>
+            </a>
+            <a href="/csv-certificate-generator/" className="glass-panel" style={{ padding: '18px', textDecoration: 'none', color: 'inherit' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#5eead4', marginBottom: '6px' }}>CSV Certificate Generator →</h3>
+              <p style={{ fontSize: '0.86rem', color: '#cbd5e1' }}>Turn Google Forms, Google Sheets, and Airtable CSV exports into certificates.</p>
+            </a>
+            <a href="/event-certificate-generator/" className="glass-panel" style={{ padding: '18px', textDecoration: 'none', color: 'inherit' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#5eead4', marginBottom: '6px' }}>Event &amp; Workshop Certificates →</h3>
+              <p style={{ fontSize: '0.86rem', color: '#cbd5e1' }}>Create hackathon, webinar, and conference attendance certificates in bulk.</p>
+            </a>
+          </div>
+        </section>
+
+        {/* Native Details/Summary FAQ Section */}
+        <section id="faq" className="glass-panel" style={{ padding: '28px 24px', marginBottom: '32px' }}>
+          <h2 style={{ fontSize: '1.45rem', fontWeight: 700, textAlign: 'center', marginBottom: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+            <HelpCircle size={22} color="#2ABFA4" aria-hidden="true" /> Frequently Asked Questions
+          </h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {FAQS.map((faq, i) => (
+              <details key={i} className="faq-item">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      {/* Footer with Use-Case + Policy Pages */}
+      <footer style={{
+        borderTop: '1px solid rgba(255,255,255,0.08)', padding: '28px 20px',
+        textAlign: 'center', fontSize: '0.86rem', color: '#94a3b8'
+      }}>
+        <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '12px' }}>
+          <a href="/excel-to-certificate/" style={{ color: '#5eead4', textDecoration: 'none' }}>Excel to Certificate</a>
+          <a href="/csv-certificate-generator/" style={{ color: '#5eead4', textDecoration: 'none' }}>CSV Certificate Generator</a>
+          <a href="/event-certificate-generator/" style={{ color: '#5eead4', textDecoration: 'none' }}>Event Certificates</a>
+          <a href="/how-to-use/" style={{ color: '#5eead4', textDecoration: 'none' }}>How to Use</a>
         </div>
-      </div>
-    </>
+        <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '12px' }}>
+          <a href="/about/" style={{ color: '#cbd5e1', textDecoration: 'none' }}>About</a>
+          <a href="/privacy/" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Privacy Policy</a>
+          <a href="/terms/" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Terms of Service</a>
+          <a href="/contact/" style={{ color: '#cbd5e1', textDecoration: 'none' }}>Contact</a>
+        </div>
+        <p>&copy; 2026 BatchCert — Free Bulk Certificate Generator. All processing runs locally in your browser.</p>
+      </footer>
+    </div>
   );
 };
 
