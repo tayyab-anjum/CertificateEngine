@@ -9,44 +9,74 @@
     <link rel="canonical" href="https://batchcert.tech/about/" />
     <meta name="theme-color" content="#2ABFA4" />
     <link rel="icon" type="image/png" href="/logo.png" />
-    <style>
-      body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #0b1220; color: #e2e8f0; line-height: 1.7; }
-      main { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-      h1 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); line-height: 1.15; color: #5eead4; margin: 14px 0; }
-      h2 { color: #f8fafc; margin-top: 28px; font-size: 1.25rem; }
-      p, li { color: #cbd5e1; }
-      a { color: #5eead4; }
-      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; font-size: 0.86rem; color: #94a3b8; }
-      footer a { margin-right: 12px; text-decoration: none; }
-    </style>
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="/static-page.css" />
   </head>
   <body>
-    <main>
-      <nav aria-label="Breadcrumb"><a href="/" style="text-decoration:none;font-weight:700;">&larr; BatchCert Home</a></nav>
-      <h1>About BatchCert</h1>
-      <p>BatchCert was built to solve a common frustration for teachers, training coordinators, hackathon organizers, and HR teams: generating dozens or hundreds of certificates shouldn't require clunky desktop mail merges, paid subscriptions, forced signups, or uploading private student and employee lists to unknown servers.</p>
-
-      <h2>How BatchCert Works Under the Hood</h2>
-      <p>Unlike cloud certificate platforms that send your spreadsheets and designs to a backend server, BatchCert runs completely inside your web browser:</p>
-      <ul>
-        <li><strong>Spreadsheet parsing:</strong> SheetJS and PapaParse read <code>.xlsx</code>, <code>.xls</code>, and <code>.csv</code> files locally in browser memory.</li>
-        <li><strong>Template rendering:</strong> PDF.js renders uploaded PDF certificate backgrounds locally using a self-hosted Web Worker, while PNG/JPG/WebP templates load via browser <code>FileReader</code>.</li>
-        <li><strong>Typography &amp; export:</strong> HTML5 Canvas draws each personalized copy and bundles output using JSZip (for named PNG archives) or jsPDF (for multi-page print PDFs).</li>
-      </ul>
-
-      <h2>Free &amp; Accessible to Everyone</h2>
-      <p>BatchCert is free to use with no account required and zero watermarks on generated certificates. Have feedback or a feature request? Visit our <a href="/contact/">Contact page</a>.</p>
-
-      <footer>
-        <p>
+    <header class="sp-header">
+      <a href="/" class="sp-brand">
+        <img src="/logo.png" alt="BatchCert logo" width="38" height="38" />
+        <span>BatchCert</span>
+      </a>
+      <nav aria-label="Main Navigation" class="sp-nav">
+        <div class="sp-nav-links">
           <a href="/">Home</a>
-          <a href="/how-to-use/">How to Use</a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms of Service</a>
+          <a href="/how-to-use/">Guide</a>
+          <a href="/about/" aria-current="page">About</a>
+          <a href="/privacy/">Privacy</a>
           <a href="/contact/">Contact</a>
-        </p>
-        <p>&copy; 2026 BatchCert</p>
-      </footer>
+        </div>
+        <a href="/?start=1" class="sp-cta-pill">Open App</a>
+      </nav>
+    </header>
+
+    <main class="sp-main">
+      <nav aria-label="Breadcrumb" class="sp-breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span>About</span>
+      </nav>
+
+      <section class="sp-hero-card">
+        <span class="sp-kicker">About Us</span>
+        <h1>About BatchCert</h1>
+        <p class="sp-lead">BatchCert makes bulk certificate creation fast, private, and free for educators, training teams, hackathon organizers, and HR departments—without forcing signups, cloud uploads, or watermarks.</p>
+        <a class="sp-cta-pill" href="/?start=1">Launch Certificate Generator &rarr;</a>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>Why We Built BatchCert</h2>
+        <p>Generating dozens or hundreds of certificates shouldn't require fighting brittle Word mail-merge templates, paying monthly per-certificate fees, or uploading private student and employee spreadsheets to third-party servers.</p>
+        <p>BatchCert solves that with a single visual workflow that runs completely inside your browser.</p>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>How BatchCert Works Under the Hood</h2>
+        <ul>
+          <li><strong>Spreadsheet parsing:</strong> SheetJS and PapaParse read <code>.xlsx</code>, <code>.xls</code>, and <code>.csv</code> files locally in browser memory.</li>
+          <li><strong>Template rendering:</strong> PDF.js renders uploaded PDF certificate backgrounds locally via a self-hosted Web Worker, while PNG/JPG/WebP templates load directly through the browser.</li>
+          <li><strong>Typography &amp; export:</strong> HTML5 Canvas draws each personalized certificate and bundles output using JSZip (for individually named PNG archives) or jsPDF (for multi-page print PDFs).</li>
+        </ul>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>Questions or Feedback?</h2>
+        <p>We actively improve BatchCert based on real educator and organizer requests. Reach out anytime via our <a href="/contact/">Contact page</a>.</p>
+      </section>
     </main>
+
+    <footer class="sp-footer">
+      <div class="sp-footer-row sp-footer-primary">
+        <a href="/excel-to-certificate/">Excel to Certificate</a>
+        <a href="/csv-certificate-generator/">CSV Certificate Generator</a>
+        <a href="/event-certificate-generator/">Event Certificates</a>
+        <a href="/how-to-use/">How to Use</a>
+      </div>
+      <div class="sp-footer-row sp-footer-secondary">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <p>&copy; 2026 BatchCert — Free Bulk Certificate Generator.</p>
+    </footer>
   </body>
 </html>

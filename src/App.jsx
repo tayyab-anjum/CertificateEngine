@@ -169,7 +169,7 @@ export function App() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', padding: '0 20px 40px 20px', maxWidth: '1400px', margin: '0 auto' }}>
+    <div className="workspace-shell">
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}

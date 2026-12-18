@@ -9,51 +9,79 @@
     <link rel="canonical" href="https://batchcert.tech/privacy/" />
     <meta name="theme-color" content="#2ABFA4" />
     <link rel="icon" type="image/png" href="/logo.png" />
-    <style>
-      body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #0b1220; color: #e2e8f0; line-height: 1.7; }
-      main { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-      h1 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); line-height: 1.15; color: #5eead4; margin: 14px 0; }
-      h2 { color: #f8fafc; margin-top: 28px; font-size: 1.2rem; }
-      p, li { color: #cbd5e1; }
-      a { color: #5eead4; }
-      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; font-size: 0.86rem; color: #94a3b8; }
-      footer a { margin-right: 12px; text-decoration: none; }
-    </style>
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="/static-page.css" />
   </head>
   <body>
-    <main>
-      <nav aria-label="Breadcrumb"><a href="/" style="text-decoration:none;font-weight:700;">&larr; BatchCert Home</a></nav>
-      <h1>Privacy Policy</h1>
-      <p><em>Last updated: December 18, 2026</em></p>
-
-      <h2>1. Client-Side Certificate &amp; Spreadsheet Processing</h2>
-      <p>BatchCert processes all Excel (<code>.xlsx</code>, <code>.xls</code>), CSV, image, and PDF files strictly inside your web browser. Recipient names, dates, grades, and certificate templates are never uploaded, transmitted, or stored on any BatchCert server or database.</p>
-
-      <h2>2. Local Browser Storage</h2>
-      <p>BatchCert uses your browser's <code>localStorage</code> solely to remember your field layout settings (such as X/Y positions, font choices, and colors) so accidental page refreshes do not erase your setup. You can clear this anytime via your browser settings.</p>
-
-      <h2>3. Third-Party Resources &amp; Advertising (Google AdSense)</h2>
-      <ul>
-        <li><strong>Google Fonts:</strong> Font files used for certificate typography are loaded from Google Fonts.</li>
-        <li><strong>Google AdSense &amp; Cookies:</strong> We may display advertisements served by Google AdSense and third-party vendors. Google uses cookies (including the DoubleClick cookie) to serve ads based on a user's prior visits to this website or other websites on the Internet.</li>
-        <li><strong>Opting Out of Personalized Ads:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener noreferrer" target="_blank">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">www.aboutads.info</a>.</li>
-      </ul>
-
-      <h2>4. Server Logs</h2>
-      <p>Our static hosting provider may record standard HTTP request logs (such as IP address, browser user-agent, and requested URL) for security, caching, and abuse prevention.</p>
-
-      <h2>5. Contact</h2>
-      <p>If you have questions about this Privacy Policy, please reach out via our <a href="/contact/">Contact page</a>.</p>
-
-      <footer>
-        <p>
+    <header class="sp-header">
+      <a href="/" class="sp-brand">
+        <img src="/logo.png" alt="BatchCert logo" width="38" height="38" />
+        <span>BatchCert</span>
+      </a>
+      <nav aria-label="Main Navigation" class="sp-nav">
+        <div class="sp-nav-links">
           <a href="/">Home</a>
+          <a href="/how-to-use/">Guide</a>
           <a href="/about/">About</a>
-          <a href="/terms/">Terms of Service</a>
+          <a href="/privacy/" aria-current="page">Privacy</a>
           <a href="/contact/">Contact</a>
-        </p>
-        <p>&copy; 2026 BatchCert</p>
-      </footer>
+        </div>
+        <a href="/?start=1" class="sp-cta-pill">Open App</a>
+      </nav>
+    </header>
+
+    <main class="sp-main">
+      <nav aria-label="Breadcrumb" class="sp-breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Privacy Policy</span>
+      </nav>
+
+      <section class="sp-hero-card">
+        <span class="sp-kicker">Legal &amp; Privacy</span>
+        <h1>Privacy Policy</h1>
+        <p class="sp-meta-note">Last updated: December 18, 2026</p>
+        <p class="sp-lead">Your recipient spreadsheets and certificate templates never leave your device. Everything runs locally inside your web browser.</p>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>1. Client-Side Certificate &amp; Spreadsheet Processing</h2>
+        <p>BatchCert processes all Excel (<code>.xlsx</code>, <code>.xls</code>), CSV, image, and PDF files strictly inside your web browser. Recipient names, dates, grades, and certificate templates are never uploaded, transmitted, or stored on any BatchCert server or database.</p>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>2. Local Browser Storage</h2>
+        <p>BatchCert uses your browser's <code>localStorage</code> solely to remember your field layout settings (such as X/Y coordinates, font choices, and colors) so accidental page refreshes do not erase your setup. You can clear this anytime via your browser settings.</p>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>3. Third-Party Resources &amp; Advertising (Google AdSense)</h2>
+        <ul>
+          <li><strong>Google Fonts:</strong> Font files used for certificate typography are requested from Google Fonts.</li>
+          <li><strong>Google AdSense &amp; Cookies:</strong> We may display advertisements served by Google AdSense and third-party vendors. Google uses cookies (including the DoubleClick cookie) to serve ads based on a user's prior visits to this website or other websites on the Internet.</li>
+          <li><strong>Opting Out of Personalized Ads:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener noreferrer" target="_blank">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">www.aboutads.info</a>.</li>
+        </ul>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>4. Server Logs &amp; Contact</h2>
+        <p>Our static hosting provider may record standard HTTP request logs (such as IP address, browser user-agent, and requested URL) for security, caching, and abuse prevention.</p>
+        <p>If you have questions about this Privacy Policy, please reach out via our <a href="/contact/">Contact page</a>.</p>
+      </section>
     </main>
+
+    <footer class="sp-footer">
+      <div class="sp-footer-row sp-footer-primary">
+        <a href="/excel-to-certificate/">Excel to Certificate</a>
+        <a href="/csv-certificate-generator/">CSV Certificate Generator</a>
+        <a href="/event-certificate-generator/">Event Certificates</a>
+        <a href="/how-to-use/">How to Use</a>
+      </div>
+      <div class="sp-footer-row sp-footer-secondary">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <p>&copy; 2026 BatchCert — Free Bulk Certificate Generator.</p>
+    </footer>
   </body>
 </html>

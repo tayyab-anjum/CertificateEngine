@@ -23,6 +23,7 @@
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/static-page.css" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -51,27 +52,38 @@
       ]
     }
     </script>
-    <style>
-      body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #0b1220; color: #e2e8f0; line-height: 1.7; }
-      main { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
-      h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.15; color: #5eead4; margin: 14px 0; }
-      h2 { color: #f8fafc; margin-top: 32px; font-size: 1.3rem; }
-      p, li { color: #cbd5e1; }
-      a { color: #5eead4; }
-      .cta { display: inline-block; margin: 18px 0; padding: 14px 28px; border-radius: 999px; background: linear-gradient(135deg, #1A9E87, #2ABFA4); color: #041311; text-decoration: none; font-weight: 700; }
-      .card { background: rgba(15, 26, 46, 0.78); border: 1px solid rgba(92, 200, 168, 0.2); border-radius: 14px; padding: 22px; margin-top: 24px; }
-      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; font-size: 0.86rem; color: #94a3b8; }
-      footer a { margin-right: 12px; text-decoration: none; }
-    </style>
   </head>
   <body>
-    <main>
-      <nav aria-label="Breadcrumb"><a href="/" style="text-decoration:none;font-weight:700;">&larr; BatchCert Home</a></nav>
-      <h1>Free Certificate Generator from Excel (.xlsx)</h1>
-      <p>Turn any Microsoft Excel workbook (<code>.xlsx</code> or <code>.xls</code>) into hundreds of personalized certificates in under two minutes. BatchCert reads your spreadsheet columns locally inside your browser—no uploads to third-party servers, no account signup, and zero watermarks.</p>
-      <a class="cta" href="/?start=1">Open Excel Certificate Generator &rarr;</a>
+    <header class="sp-header">
+      <a href="/" class="sp-brand">
+        <img src="/logo.png" alt="BatchCert logo" width="38" height="38" />
+        <span>BatchCert</span>
+      </a>
+      <nav aria-label="Main Navigation" class="sp-nav">
+        <div class="sp-nav-links">
+          <a href="/">Home</a>
+          <a href="/how-to-use/">Guide</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <a href="/?start=1" class="sp-cta-pill">Open App</a>
+      </nav>
+    </header>
 
-      <div class="card">
+    <main class="sp-main">
+      <nav aria-label="Breadcrumb" class="sp-breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Excel to Certificate</span>
+      </nav>
+
+      <section class="sp-hero-card">
+        <span class="sp-kicker">Excel Workflow</span>
+        <h1>Free Certificate Generator from Excel (.xlsx)</h1>
+        <p class="sp-lead">Turn any Microsoft Excel workbook (<code>.xlsx</code> or <code>.xls</code>) into hundreds of personalized certificates in under two minutes—locally in your browser with zero uploads and zero watermarks.</p>
+        <a class="sp-cta-pill" href="/?start=1">Open Excel Certificate Generator &rarr;</a>
+      </section>
+
+      <section class="sp-section-card">
         <h2>How to Generate Certificates from Excel in 4 Steps</h2>
         <ol>
           <li><strong>Upload your .xlsx or .xls file:</strong> Include headers in row 1 such as <em>Name</em>, <em>Course</em>, <em>Date</em>, or <em>Certificate ID</em>. Formatted Excel dates stay human-readable automatically.</li>
@@ -79,34 +91,38 @@
           <li><strong>Upload or pick a template:</strong> Use any PNG, JPG, or PDF certificate design—or start immediately with a built-in BatchCert template.</li>
           <li><strong>Drag, auto-fit &amp; export:</strong> Drag fields into place, enable auto-fit width so long names never clip, and download a named PNG ZIP or multi-page print PDF.</li>
         </ol>
-      </div>
+      </section>
 
-      <h2>Why Use BatchCert Instead of Word Mail Merge?</h2>
-      <ul>
-        <li><strong>No Office license or broken merges:</strong> Works directly in Chrome, Edge, Firefox, or Safari without Word-to-PDF layout shifts.</li>
-        <li><strong>100% client-side privacy:</strong> Student, employee, and attendee spreadsheets never leave your computer.</li>
-        <li><strong>Re-upload safe:</strong> Fix a typo in Excel and re-upload without losing your field positions or font settings.</li>
-      </ul>
+      <section class="sp-section-card">
+        <h2>Why Use BatchCert Instead of Word Mail Merge?</h2>
+        <ul>
+          <li><strong>No Office license or broken merges:</strong> Works directly in Chrome, Edge, Firefox, or Safari without Word-to-PDF layout shifts.</li>
+          <li><strong>100% client-side privacy:</strong> Student, employee, and attendee spreadsheets never leave your computer.</li>
+          <li><strong>Re-upload safe:</strong> Fix a typo in Excel and re-upload without losing your field positions or font settings.</li>
+        </ul>
+      </section>
 
-      <h2>Frequently Asked Questions</h2>
-      <p><strong>Does BatchCert preserve Excel date formatting?</strong><br />Yes. Formatted cells are read as display strings so dates print cleanly instead of raw Excel serial numbers.</p>
-      <p><strong>Can I export one PDF for printing or separate PNGs for emailing?</strong><br />Both are built in: choose <em>ZIP of Individual PNGs</em> (named using any column you pick) or <em>Combined Multi-Page PDF</em>.</p>
-
-      <footer>
-        <p>
-          <a href="/">Home</a>
-          <a href="/csv-certificate-generator/">CSV Certificate Generator</a>
-          <a href="/event-certificate-generator/">Event Certificates</a>
-          <a href="/how-to-use/">How to Use</a>
-        </p>
-        <p>
-          <a href="/about/">About</a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms of Service</a>
-          <a href="/contact/">Contact</a>
-        </p>
-        <p>&copy; 2026 BatchCert</p>
-      </footer>
+      <section class="sp-section-card">
+        <h2>Frequently Asked Questions</h2>
+        <p><strong>Does BatchCert preserve Excel date formatting?</strong><br />Yes. Formatted cells are read as display strings so dates print cleanly instead of raw Excel serial numbers.</p>
+        <p><strong>Can I export one PDF for printing or separate PNGs for emailing?</strong><br />Both are built in: choose <em>ZIP of Individual PNGs</em> (named using any column you pick) or <em>Combined Multi-Page PDF</em>.</p>
+      </section>
     </main>
+
+    <footer class="sp-footer">
+      <div class="sp-footer-row sp-footer-primary">
+        <a href="/excel-to-certificate/">Excel to Certificate</a>
+        <a href="/csv-certificate-generator/">CSV Certificate Generator</a>
+        <a href="/event-certificate-generator/">Event Certificates</a>
+        <a href="/how-to-use/">How to Use</a>
+      </div>
+      <div class="sp-footer-row sp-footer-secondary">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <p>&copy; 2026 BatchCert — Free Bulk Certificate Generator.</p>
+    </footer>
   </body>
 </html>

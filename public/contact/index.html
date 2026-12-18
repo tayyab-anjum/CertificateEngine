@@ -9,44 +9,68 @@
     <link rel="canonical" href="https://batchcert.tech/contact/" />
     <meta name="theme-color" content="#2ABFA4" />
     <link rel="icon" type="image/png" href="/logo.png" />
-    <style>
-      body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #0b1220; color: #e2e8f0; line-height: 1.7; }
-      main { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-      h1 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); line-height: 1.15; color: #5eead4; margin: 14px 0; }
-      h2 { color: #f8fafc; margin-top: 28px; font-size: 1.2rem; }
-      p, li { color: #cbd5e1; }
-      a { color: #5eead4; }
-      .card { background: rgba(15, 26, 46, 0.78); border: 1px solid rgba(92, 200, 168, 0.2); border-radius: 14px; padding: 22px; margin-top: 20px; }
-      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; font-size: 0.86rem; color: #94a3b8; }
-      footer a { margin-right: 12px; text-decoration: none; }
-    </style>
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="stylesheet" href="/static-page.css" />
   </head>
   <body>
-    <main>
-      <nav aria-label="Breadcrumb"><a href="/" style="text-decoration:none;font-weight:700;">&larr; BatchCert Home</a></nav>
-      <h1>Contact BatchCert</h1>
-      <p>Have a bug report, feature suggestion, or question about BatchCert?</p>
-
-      <div class="card">
-        <h2>Support &amp; Inquiries</h2>
-        <p>Email us at <a href="mailto:tayyabanjum809@gmail.com">tayyabanjum809@gmail.com</a>. When reporting a rendering or spreadsheet issue, please include your browser name/version and whether you used a PNG, JPG, PDF, XLSX, or CSV file (please do not send private recipient spreadsheets).</p>
-      </div>
-
-      <h2>Before You Write</h2>
-      <ul>
-        <li>Check our <a href="/how-to-use/">How to Use guide</a> for alignment, auto-fit width, and PDF export tips.</li>
-        <li>Read our <a href="/privacy/">Privacy Policy</a> for details on how client-side processing works.</li>
-      </ul>
-
-      <footer>
-        <p>
+    <header class="sp-header">
+      <a href="/" class="sp-brand">
+        <img src="/logo.png" alt="BatchCert logo" width="38" height="38" />
+        <span>BatchCert</span>
+      </a>
+      <nav aria-label="Main Navigation" class="sp-nav">
+        <div class="sp-nav-links">
           <a href="/">Home</a>
+          <a href="/how-to-use/">Guide</a>
           <a href="/about/">About</a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms of Service</a>
-        </p>
-        <p>&copy; 2026 BatchCert</p>
-      </footer>
+          <a href="/privacy/">Privacy</a>
+          <a href="/contact/" aria-current="page">Contact</a>
+        </div>
+        <a href="/?start=1" class="sp-cta-pill">Open App</a>
+      </nav>
+    </header>
+
+    <main class="sp-main">
+      <nav aria-label="Breadcrumb" class="sp-breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Contact</span>
+      </nav>
+
+      <section class="sp-hero-card">
+        <span class="sp-kicker">Support</span>
+        <h1>Contact BatchCert</h1>
+        <p class="sp-lead">Have a bug report, feature suggestion, or question about BatchCert? We're happy to help.</p>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>Direct Support Email</h2>
+        <p>Email us at <a href="mailto:tayyabanjum809@gmail.com">tayyabanjum809@gmail.com</a>.</p>
+        <p>When reporting a rendering or spreadsheet issue, please mention your browser name/version and whether you used a PNG, JPG, PDF, XLSX, or CSV file (please never attach private recipient spreadsheets).</p>
+      </section>
+
+      <section class="sp-section-card">
+        <h2>Helpful Resources</h2>
+        <ul>
+          <li>Read our <a href="/how-to-use/">How to Use guide</a> for alignment, auto-fit width, and PDF export tips.</li>
+          <li>Review our <a href="/privacy/">Privacy Policy</a> for details on how 100% client-side processing works.</li>
+          <li>Need to test the tool quickly? <a href="/?start=1">Open BatchCert</a> and click <strong>Load Sample Data (100)</strong>.</li>
+        </ul>
+      </section>
     </main>
+
+    <footer class="sp-footer">
+      <div class="sp-footer-row sp-footer-primary">
+        <a href="/excel-to-certificate/">Excel to Certificate</a>
+        <a href="/csv-certificate-generator/">CSV Certificate Generator</a>
+        <a href="/event-certificate-generator/">Event Certificates</a>
+        <a href="/how-to-use/">How to Use</a>
+      </div>
+      <div class="sp-footer-row sp-footer-secondary">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <p>&copy; 2026 BatchCert — Free Bulk Certificate Generator.</p>
+    </footer>
   </body>
 </html>

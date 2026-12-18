@@ -14,6 +14,9 @@
     <meta property="og:description" content="Step-by-step instructions to generate bulk PDF and PNG certificates from Excel or CSV in your browser." />
     <meta property="og:image" content="https://batchcert.tech/logo.png" />
     <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/static-page.css" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -24,61 +27,72 @@
       ]
     }
     </script>
-    <style>
-      body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #0b1220; color: #e2e8f0; line-height: 1.7; }
-      main { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
-      h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); line-height: 1.15; color: #5eead4; margin: 14px 0; }
-      h2 { color: #f8fafc; margin-top: 28px; font-size: 1.25rem; }
-      p, li { color: #cbd5e1; }
-      a { color: #5eead4; }
-      .cta { display: inline-block; margin: 18px 0; padding: 14px 28px; border-radius: 999px; background: linear-gradient(135deg, #1A9E87, #2ABFA4); color: #041311; text-decoration: none; font-weight: 700; }
-      .card { background: rgba(15, 26, 46, 0.78); border: 1px solid rgba(92, 200, 168, 0.2); border-radius: 14px; padding: 20px; margin-top: 18px; }
-      footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e293b; font-size: 0.86rem; color: #94a3b8; }
-      footer a { margin-right: 12px; text-decoration: none; }
-    </style>
   </head>
   <body>
-    <main>
-      <nav aria-label="Breadcrumb"><a href="/" style="text-decoration:none;font-weight:700;">&larr; BatchCert Home</a></nav>
-      <h1>How to Use BatchCert</h1>
-      <p>Follow these four steps to turn any Excel or CSV spreadsheet into personalized certificates ready for email or printing.</p>
-      <a class="cta" href="/?start=1">Launch Generator &rarr;</a>
+    <header class="sp-header">
+      <a href="/" class="sp-brand">
+        <img src="/logo.png" alt="BatchCert logo" width="38" height="38" />
+        <span>BatchCert</span>
+      </a>
+      <nav aria-label="Main Navigation" class="sp-nav">
+        <div class="sp-nav-links">
+          <a href="/">Home</a>
+          <a href="/how-to-use/" aria-current="page">Guide</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <a href="/?start=1" class="sp-cta-pill">Open App</a>
+      </nav>
+    </header>
 
-      <div class="card">
+    <main class="sp-main">
+      <nav aria-label="Breadcrumb" class="sp-breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span>How to Use</span>
+      </nav>
+
+      <section class="sp-hero-card">
+        <span class="sp-kicker">Step-by-Step Guide</span>
+        <h1>How to Use BatchCert</h1>
+        <p class="sp-lead">Follow these four steps to turn any Excel or CSV spreadsheet into personalized certificates ready for email or printing—100% locally in your browser.</p>
+        <a class="sp-cta-pill" href="/?start=1">Launch Generator &rarr;</a>
+      </section>
+
+      <section class="sp-section-card">
         <h2>1. Prepare &amp; Import Your Spreadsheet</h2>
         <p>Export your recipient roster as <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> with clear column headers in row 1 (for example: <em>Name</em>, <em>Course</em>, <em>Date</em>, <em>Certificate ID</em>). Drag the file into BatchCert or click <strong>Load Sample Data (100)</strong> to test first.</p>
-      </div>
+      </section>
 
-      <div class="card">
+      <section class="sp-section-card">
         <h2>2. Upload Your Certificate Template</h2>
-        <p>Create your background design in Canva, Figma, PowerPoint, or Photoshop leaving the recipient name space blank. Export as a high-resolution landscape PNG/JPG (around 2000&times;1414px) or single-page PDF and drop it into Step 2—or select one of the built-in templates.</p>
-      </div>
+        <p>Design your background in Canva, Figma, PowerPoint, or Photoshop leaving the recipient name space blank. Export as a high-resolution landscape PNG/JPG (around 2000&times;1414px) or single-page PDF and drop it into Step 2—or pick one of our built-in templates.</p>
+      </section>
 
-      <div class="card">
+      <section class="sp-section-card">
         <h2>3. Drag, Snap &amp; Style Fields</h2>
-        <p>Select each field on the right panel and drag it directly on the certificate canvas. Horizontal placement snaps at 50% center. Configure font family, size, color, alignment, bold/italic/uppercase, and <strong>Auto-Fit Max Width</strong> so long names scale down cleanly without overflowing.</p>
-      </div>
+        <p>Select each field on the right panel and drag it directly on the certificate canvas. Horizontal placement snaps at 50% center. Configure font family, size, color, alignment, bold/italic/uppercase, and <strong>Auto-Fit Max Width</strong> so long names scale down cleanly without clipping.</p>
+      </section>
 
-      <div class="card">
+      <section class="sp-section-card">
         <h2>4. Test &amp; Batch Export</h2>
-        <p>Use <strong>Test 1 PNG</strong> in the editor to inspect a real sample certificate, then open <strong>3. Generate Copies</strong> to download either a ZIP of individually named PNG files or a combined print-normalized PDF.</p>
-      </div>
-
-      <footer>
-        <p>
-          <a href="/">Home</a>
-          <a href="/excel-to-certificate/">Excel to Certificate</a>
-          <a href="/csv-certificate-generator/">CSV Certificate Generator</a>
-          <a href="/event-certificate-generator/">Event Certificates</a>
-        </p>
-        <p>
-          <a href="/about/">About</a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms of Service</a>
-          <a href="/contact/">Contact</a>
-        </p>
-        <p>&copy; 2026 BatchCert</p>
-      </footer>
+        <p>Use <strong>Test 1 PNG</strong> inside the editor to inspect a real sample certificate, then open <strong>3. Export</strong> to download either a ZIP of individually named PNG files or a combined print-normalized PDF.</p>
+      </section>
     </main>
+
+    <footer class="sp-footer">
+      <div class="sp-footer-row sp-footer-primary">
+        <a href="/excel-to-certificate/">Excel to Certificate</a>
+        <a href="/csv-certificate-generator/">CSV Certificate Generator</a>
+        <a href="/event-certificate-generator/">Event Certificates</a>
+        <a href="/how-to-use/">How to Use</a>
+      </div>
+      <div class="sp-footer-row sp-footer-secondary">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/contact/">Contact</a>
+      </div>
+      <p>&copy; 2026 BatchCert — Free Bulk Certificate Generator.</p>
+    </footer>
   </body>
 </html>
