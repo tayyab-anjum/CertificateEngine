@@ -1,0 +1,132 @@
+name: CI/CD Build, Container Test & Release Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: Target test environment label
+        required: true
+        default: test
+        type: choice
+        options: [test, staging]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-build:
+    name: 1. Lint, Unit Tests & Vite Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter (oxlint)
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Upload built dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: batchcert-dist-${{ github.sha }}
+          path: dist/
+          retention-days: 7
+
+  docker-test-deploy:
+    name: 2. Docker Build, Health Check & Smoke Test
+    needs: quality-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 for smoke test
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build multi-stage Docker image
+        run: docker build -t batchcert:${{ github.sha }} -t batchcert:test .
+
+      - name: Start container in test environment
+        run: |
+          docker run -d \
+            --name batchcert-test \
+            -p 8080:8080 \
+            -e APP_ENV=${{ inputs.target_env || 'test' }} \
+            batchcert:test
+
+      - name: Wait for Docker HEALTHCHECK to report healthy
+        run: |
+          for i in $(seq 1 20); do
+            STATUS=$(docker inspect --format='{{.State.Health.Status}}' batchcert-test)
+            echo "Attempt $i: container health = $STATUS"
+            if [ "$STATUS" = "healthy" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs batchcert-test
+          exit 1
+
+      - name: Run HTTP smoke tests against test container
+        run: node scripts/smoke-test.mjs --url http://127.0.0.1:8080
+
+      - name: Inspect container logs and health JSON
+        run: |
+          echo "--- Health State ---"
+          docker inspect --format='{{json .State.Health}}' batchcert-test
+          echo "--- Container Logs ---"
+          docker logs --tail 25 batchcert-test
+
+      - name: Verify failure-mode health check (missing index.html -> HTTP 503)
+        run: |
+          docker run -d \
+            --name batchcert-fail-test \
+            -p 18080:8080 \
+            --entrypoint /bin/sh \
+            batchcert:test \
+            -c "rm -f /usr/share/nginx/html/index.html && exec nginx -g 'daemon off;'"
+          sleep 2
+          CODE=$(curl -s -o /tmp/fail-health.json -w "%{http_code}" http://127.0.0.1:18080/healthz)
+          cat /tmp/fail-health.json
+          echo "Failure simulation HTTP status: $CODE"
+          test "$CODE" = "503"
+
+      - name: Clean up test containers
+        if: always()
+        run: |
+          docker rm -f batchcert-test batchcert-fail-test || true
+
+  release-gate:
+    name: 3. Release Readiness Summary
+    needs: docker-test-deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record verified release metadata
+        run: |
+          {
+            echo "## BatchCert Release Gate Passed"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo "- Branch: \`${{ github.ref_name }}\`"
+            echo "- Checks passed: \`lint\`, \`unit tests\`, \`vite build\`, \`docker healthcheck\`, \`smoke-test\`, \`503 failure simulation\`"
+          } >> "$GITHUB_STEP_SUMMARY"
