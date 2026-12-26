@@ -72,9 +72,9 @@ npm run smoke-test -- --url http://127.0.0.1:8080 --skip-healthz
 The `/healthz` endpoint in [nginx/default.conf](nginx/default.conf) actively verifies that the built bundle (`/usr/share/nginx/html/index.html`) exists before reporting healthy:
 
 ```bash
-# Simulate a broken/missing build artifact inside a disposable container
-docker run -d --name batchcert-fail-test -p 18080:8080 batchcert:test
-docker exec batchcert-fail-test rm -f /usr/share/nginx/html/index.html
+# Simulate a broken/empty build artifact by mounting an empty directory into the non-root container
+mkdir -p /tmp/empty-dist
+docker run -d --name batchcert-fail-test -p 18080:8080 -v /tmp/empty-dist:/usr/share/nginx/html:ro batchcert:test
 
 curl -i http://127.0.0.1:18080/healthz
 # Expected: HTTP/1.1 503 Service Unavailable
@@ -129,7 +129,7 @@ git log -n 5 --oneline
 docker tag batchcert:<previous-good-sha> batchcert:test
 docker compose up -d --no-build
 
-# Or revert commit and let CI re-verify before Vercel/host redeploys
+# Or revert commit on main so CI re-verifies before Vercel redeploys
 git revert <bad-commit-sha>
 git push origin main
 ```

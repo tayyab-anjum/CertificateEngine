@@ -97,21 +97,21 @@ jobs:
           echo "--- Container Logs ---"
           docker logs --tail 25 batchcert-test
 
-      - name: Verify failure-mode health check (missing index.html -> HTTP 503)
+      - name: Verify failure-mode health check (empty dist mount -> HTTP 503)
         run: |
-          docker run -d --name batchcert-fail-test -p 18080:8080 batchcert:test
+          mkdir -p /tmp/empty-dist && chmod 755 /tmp/empty-dist
+          docker run -d --name batchcert-fail-test -p 18080:8080 -v /tmp/empty-dist:/usr/share/nginx/html:ro batchcert:test
           for i in $(seq 1 15); do
-            if curl -s -o /dev/null http://127.0.0.1:18080/healthz; then
-              break
+            CODE=$(curl -s -o /tmp/fail-health.json -w "%{http_code}" http://127.0.0.1:18080/healthz || true)
+            if [ "$CODE" = "503" ]; then
+              cat /tmp/fail-health.json
+              echo "Failure simulation HTTP status: $CODE"
+              exit 0
             fi
             sleep 1
           done
-          docker exec batchcert-fail-test rm -f /usr/share/nginx/html/index.html
-          CODE=$(curl -s -o /tmp/fail-health.json -w "%{http_code}" http://127.0.0.1:18080/healthz)
-          cat /tmp/fail-health.json
-          echo "Failure simulation HTTP status: $CODE"
-          docker logs --tail 10 batchcert-fail-test || true
-          test "$CODE" = "503"
+          docker logs --tail 20 batchcert-fail-test || true
+          exit 1
 
       - name: Clean up test containers
         if: always()
