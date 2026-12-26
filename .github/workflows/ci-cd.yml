@@ -99,16 +99,18 @@ jobs:
 
       - name: Verify failure-mode health check (missing index.html -> HTTP 503)
         run: |
-          docker run -d \
-            --name batchcert-fail-test \
-            -p 18080:8080 \
-            --entrypoint /bin/sh \
-            batchcert:test \
-            -c "rm -f /usr/share/nginx/html/index.html && exec nginx -g 'daemon off;'"
-          sleep 2
+          docker run -d --name batchcert-fail-test -p 18080:8080 batchcert:test
+          for i in $(seq 1 15); do
+            if curl -s -o /dev/null http://127.0.0.1:18080/healthz; then
+              break
+            fi
+            sleep 1
+          done
+          docker exec batchcert-fail-test rm -f /usr/share/nginx/html/index.html
           CODE=$(curl -s -o /tmp/fail-health.json -w "%{http_code}" http://127.0.0.1:18080/healthz)
           cat /tmp/fail-health.json
           echo "Failure simulation HTTP status: $CODE"
+          docker logs --tail 10 batchcert-fail-test || true
           test "$CODE" = "503"
 
       - name: Clean up test containers

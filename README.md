@@ -72,10 +72,9 @@ npm run smoke-test -- --url http://127.0.0.1:8080 --skip-healthz
 The `/healthz` endpoint in [nginx/default.conf](nginx/default.conf) actively verifies that the built bundle (`/usr/share/nginx/html/index.html`) exists before reporting healthy:
 
 ```bash
-# Simulate a broken artifact / failed build inside a disposable container
-docker run -d --name batchcert-fail-test -p 18080:8080 \
-  --entrypoint /bin/sh batchcert:test \
-  -c "rm -f /usr/share/nginx/html/index.html && exec nginx -g 'daemon off;'"
+# Simulate a broken/missing build artifact inside a disposable container
+docker run -d --name batchcert-fail-test -p 18080:8080 batchcert:test
+docker exec batchcert-fail-test rm -f /usr/share/nginx/html/index.html
 
 curl -i http://127.0.0.1:18080/healthz
 # Expected: HTTP/1.1 503 Service Unavailable
